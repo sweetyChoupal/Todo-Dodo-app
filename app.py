@@ -37,15 +37,25 @@ def hello_world():
 
 @app.route('/show')
 def Products():
-    alltodo = todo_dodo.query.all()
-    print(alltodo)
-    return 'Products page'
+     alltodo = todo_dodo.query.all()
+     print(alltodo)
+     return 'This is a product page'
 
-@app.route('/update')
-def update():
-    alltodo = todo_dodo.query.all()
-    print(alltodo)
-    return 'Products page'
+
+@app.route('/update/<int:sno>', methods=["GET", "POST"])
+def update(sno):
+    if request.method == 'POST':
+        name = request.form["name"]
+        desc = request.form["desc"]
+        todo = todo_dodo.query.filter_by(sno=sno).first()
+        todo.name = name
+        todo.desc = desc
+        db.session.add(todo)
+        db.session.commit()
+        return redirect("/")
+
+    todo = todo_dodo.query.filter_by(sno=sno).first()
+    return render_template('update.html', todo=todo)
 
 @app.route('/delete/<int:sno>')
 def delete(sno):
