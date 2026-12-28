@@ -25,21 +25,27 @@ A simple to-do list web app built with Flask and SQLite. Add tasks, view your li
 2. Create and activate a virtual environment:
 
    Windows (PowerShell):
+   ```
    py -m venv .venv
    .\.venv\Scripts\Activate.ps1
+   ```
 
    macOS/Linux:
+   ```
    python3 -m venv .venv
    source .venv/bin/activate
+   ```
 
-3. Install the dependencies:
-
+4. Install the dependencies:
+```
    pip install -r requirements.txt
+```
 
 Run locally
 Start the app with:
-
+```
 python app.py
+```
 
 
 Then open the local address shown in your terminal.
